@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sukma Wijaya</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#020b24;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:#1b5cff55;
+      filter:blur(150px);
+      top:-100px;
+      left:-100px;
+      z-index:-1;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:400px;
+      height:400px;
+      background:#ffe60033;
+      filter:blur(150px);
+      bottom:-100px;
+      right:-100px;
+      z-index:-1;
+    }
+
+    header{
+      width:100%;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(12px);
+      background:rgba(0,13,43,0.7);
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    .logo{
+      font-size:30px;
+      font-weight:800;
+      background:linear-gradient(to right,#4ea5ff,#ffe600);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:35px;
+      font-size:18px;
+      position:relative;
+      transition:0.3s;
+    }
+
+    nav a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-6px;
+      width:0%;
+      height:2px;
+      background:#4ea5ff;
+      transition:0.3s;
+    }
+
+    nav a:hover::after{
+      width:100%;
+    }
+
+    section{
+      padding:140px 8% 100px;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      flex-direction:column;
+    }
+
+    .hero h1{
+      font-size:85px;
+      line-height:1.1;
+      margin-bottom:25px;
+      font-weight:800;
+    }
+
+    .gradient{
+      background:linear-gradient(to right,#4ea5ff,#ffe600);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      font-size:23px;
+      line-height:2;
+      color:#d7d7d7;
+      max-width:950px;
+    }
+
+    .btn{
+      margin-top:45px;
+      padding:18px 55px;
+      border-radius:50px;
+      text-decoration:none;
+      color:white;
+      font-size:20px;
+      font-weight:600;
+      background:linear-gradient(135deg,#2563eb,#3b82f6);
+      box-shadow:
+      0 0 20px rgba(59,130,246,0.6),
+      inset 0 0 10px rgba(255,255,255,0.2);
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.03);
+      box-shadow:
+      0 0 35px rgba(59,130,246,0.8);
+    }
+
+    .title{
+      text-align:center;
+      font-size:65px;
+      margin-bottom:70px;
+      font-weight:800;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:35px;
+    }
+
+    .card{
+      position:relative;
+      background:rgba(4,22,61,0.7);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      border-radius:30px;
+      padding:45px;
+      overflow:hidden;
+      transition:0.4s;
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      width:200px;
+      height:200px;
+      background:#2563eb33;
+      border-radius:50%;
+      top:-80px;
+      right:-80px;
+      filter:blur(30px);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 30px rgba(37,99,235,0.5);
+    }
+
+    .card h2{
+      font-size:42px;
+      margin-bottom:25px;
+      color:#59a7ff;
+      position:relative;
+      z-index:2;
+    }
+
+    .card p{
+      font-size:19px;
+      line-height:2;
+      color:#d9d9d9;
+      position:relative;
+      z-index:2;
+    }
+
+    .btn-small{
+      display:inline-block;
+      margin-top:35px;
+      padding:14px 38px;
+      border-radius:40px;
+      text-decoration:none;
+      color:white;
+      font-size:17px;
+      font-weight:500;
+      background:linear-gradient(135deg,#2563eb,#3b82f6);
+      transition:0.3s;
+      position:relative;
+      z-index:2;
+    }
+
+    .btn-small:hover{
+      transform:scale(1.05);
+    }
+
+    footer{
+      text-align:center;
+      padding:40px;
+      font-size:20px;
+      color:#bdbdbd;
+      border-top:1px solid rgba(255,255,255,0.08);
+      margin-top:50px;
+    }
+
+    @media(max-width:768px){
+
+      header{
+        padding:18px 5%;
+      }
+
+      .logo{
+        font-size:22px;
+      }
+
+      nav a{
+        margin-left:18px;
+        font-size:15px;
+      }
+
+      .hero h1{
+        font-size:56px;
+      }
+
+      .hero p{
+        font-size:18px;
+      }
+
+      .title{
+        font-size:45px;
+      }
+
+      .card{
+        padding:35px;
+      }
+
+      .card h2{
+        font-size:32px;
+      }
+
+      .card p{
+        font-size:17px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Sukma Wijaya</div>
+
+    <nav>
+      <a href="#">profil</a>
+      <a href="#">materi</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+
+    <h1>
+      Halo, Saya <br>
+      <span class="gradient">Sukma Wijaya</span>
+    </h1>
+
+    <p> 
+      saya adalah seorang web developer yang tertarik pada desain modern dan animasi interaktif
+      saya suka membuat tampilan web yang clean, responsive dan nyaman diliat
+    </p>
+
+    <a href="#" class="btn">Explore More</a>
+
+  </section>
+
+  <section>
+
+    <h1 class="title">
+      Yang Sedang Saya <br> Pelajari
+    </h1>
+
+    <div class="cards">
+
+      <div class="card">
+        <h2>Networking</h2>
+
+        <p>
+          Saya sedang belajar tentang networking seperti IP Address,
+          subnetting, routing, switch, dan cara menghubungkan jaringan.
+        </p>
+
+        <a href="#" class="btn-small">Pelajari</a>
+      </div>
+
+      <div class="card">
+        <h2>membuat web</h2>
+
+        <p>
+          Saya belajar pengembangan web mulai dari dasar hingga penerapan,
+          menggunakan HTML dan CSS untuk memahami bagaimana sebuah situs dibuat dan berfungsi di internet.
+        </p>
+
+        <a href="#" class="btn-small">Pelajari</a>
+      </div>
+
+      <div class="card">
+        <h2>Linux</h2>
+
+        <p>
+          Saya belajar sistem operasi Linux mulai dari cmd,
+          manajemen file, hak akses user, hingga konfigurasi server
+          menggunakan terminal Linux.
+        </p>
+
+        <a href="#" class="btn-small">Pelajari</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Sukma Wijaya | website keren
+  </footer>
+
+</body>
+</html>
